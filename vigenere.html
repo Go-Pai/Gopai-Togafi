@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Vigenere Cipher | Kriptografi</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="cipher.css">
+  </head>
+  <body>
+    <div id="particles-js"></div>
+
+    <div id="navbar-container"></div>
+    <script>
+      fetch('navbar.html')
+        .then(response => response.text())
+        .then(data => document.getElementById('navbar-container').innerHTML = data)
+        .catch(error => console.error('Gagal memuat navbar:', error));
+    </script>
+
+    <!-- Konten-->
+    <div class="container my-5 cipher-container">
+      <h2 class="text-center fw-bold mb-4 text-success">🔐 Vigenere Cipher</h2>
+
+      <div class="card shadow-sm p-4">
+        <div class="row g-4 align-items-center">
+          
+          <div class="col-md-6">
+            <form id="vigenere-form">
+              <div class="mb-3">
+                <label for="inputText" class="form-label fw-semibold">Teks Asli / Ciphertext</label>
+                <textarea class="form-control" id="inputText" rows="4" placeholder="Masukkan teks di sini..."></textarea>
+              </div>
+
+              <div class="mb-3 w-75">
+                <label for="keyWord" class="form-label fw-semibold">Kunci (teks)</label>
+                <input type="text" class="form-control" id="keyWord" placeholder="contoh: KRIPTO">
+              </div>
+
+              <div class="d-flex gap-2">
+                <button type="button" class="btn btn-primary flex-fill">Enkripsi</button>
+                <button type="button" class="btn btn-success flex-fill">Dekripsi</button>
+                <button type="reset" class="btn btn-warning flex-fill text-dark">Reset</button>
+                <a href="index.html" class="btn btn-secondary flex-fill">Kembali</a>
+              </div>
+            </form>
+          </div>
+
+          <div class="col-md-6">
+            <label for="outputText" class="form-label fw-semibold">Hasil:</label>
+            <textarea class="form-control" id="outputText" rows="6" readonly placeholder="Hasil akan muncul di sini..."></textarea>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- Script-->
+    <script>
+      document.addEventListener("DOMContentLoaded", function() {
+
+        function vigenere(text, key, encrypt = true) {
+          let result = "";
+          key = key.toUpperCase().replace(/[^A-Z]/g, "");
+          if (key.length === 0) {
+            alert("Masukkan kunci teks terlebih dahulu!");
+            return "";
+          }
+
+          let keyIndex = 0;
+
+          for (let i = 0; i < text.length; i++) {
+            let char = text[i];
+            if (char.match(/[a-z]/i)) {
+              let isUpper = char === char.toUpperCase();
+              let base = isUpper ? 65 : 97;
+              let textCode = text.charCodeAt(i) - base;
+              let keyCode = key.charCodeAt(keyIndex % key.length) - 65;
+
+              if (!encrypt) keyCode = -keyCode;
+              let newChar = String.fromCharCode(((textCode + keyCode + 26) % 26) + base);
+              result += newChar;
+
+              keyIndex++;
+            } else {
+              result += char;
+            }
+          }
+          return result;
+        }
+
+        function processText(isEncrypt) {
+          let input = document.getElementById("inputText").value;
+          let key = document.getElementById("keyWord").value;
+          let output = document.getElementById("outputText");
+          output.value = vigenere(input, key, isEncrypt);
+        }
+
+        document.querySelector('.btn-primary').addEventListener('click', function() {
+          processText(true); // Enkripsi
+        });
+
+        document.querySelector('.btn-success').addEventListener('click', function() {
+          processText(false); // Dekripsi
+        });
+
+        document.querySelector('.btn-warning').addEventListener('click', function() {
+          document.getElementById('outputText').value = '';
+        });
+      });
+    </script>
+
+<script src="https://cdn.jsdelivr.net/npm/particles.js"></script>
+<script>
+  particlesJS.load('particles-js', 'particlesjs-config.json', function() {
+    console.log('particles.js loaded successfully!');
+  });
+</script>
+
+<!-- Footer -->
+<footer class="site-footer">
+  <p>Vito Adytama Y (2255201039)</p>
+</footer>
+
+
+  </body>
+</html>

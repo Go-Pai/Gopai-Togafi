@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Bootstrap demo</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+    <link rel="stylesheet" href="style.css">
+  </head>
+      <div id="particles-js"></div>
+  <body>
+     <!-- Navbar -->
+    <div id="navbar-container"></div>
+    <script>
+      fetch('navbar.html')
+        .then(response => response.text())
+        .then(data => {
+          document.getElementById('navbar-container').innerHTML = data;
+        })
+        .catch(error => console.error('Gagal memuat navbar:', error));
+    </script>
+    
+<div class="container my-3 home-section">
+  <div class="row align-items-center">
+    <!--foto profil -->
+    <div class="col-md-4 text-center mb-4 mb-md-0">
+     <a href="tentang.html">
+    <img src="cipher.jpg" alt="Foto Profil" class="profile-img img-fluid rounded-circle shadow">
+  </a>
+    </div>
+
+    <!-- Kolom kanan-->
+    <div class="col-md-8 home-text">
+      <h2 class="fw-bold mb-3">Kriptografi Klasik</h2>
+      <p class="lead">
+        Selamat datang di website sederhana ini! Website ini dibuat untuk mempelajari
+        algoritma kriptografi klasik seperti <strong>Caesar Cipher</strong> dan 
+        <strong>Vigenere Cipher</strong>.
+      </p>
+      <p>
+        Website ini dibuat untuk memenuhi tugas UTS Mata Kuliah Kriptografi
+      </p>
+    </div>
+    
+<!-- Grid Cipher Section -->
+<div class="container cipher-section">
+  <div class="row justify-content-center g-4">
+
+    <!--Caesar Cipher -->
+    <div class="col-md-5 col-sm-10">
+      <div class="cipher-box">
+        <h4 class="text-primary">Caesar Cipher</h4>
+        <p>
+          Caesar Cipher adalah metode enkripsi klasik yang menggunakan pergeseran huruf 
+          berdasarkan jumlah langkah tertentu.
+        </p>
+        <a href="caesar.html" class="btn btn-outline-primary">Pelajari Caesar Cipher</a>
+      </div>
+    </div>
+
+    <!--Vigenere Cipher -->
+    <div class="col-md-5 col-sm-10">
+      <div class="cipher-box">
+        <h4 class="text-success">Vigenere Cipher</h4>
+        <p>
+          Vigenere Cipher mengenkripsi teks menggunakan kata kunci 
+          untuk mengatur pola pergeseran huruf secara berulang.
+        </p>
+        <a href="vigenere.html" class="btn btn-outline-success">Pelajari Vigenere Cipher</a>
+      </div>
+    </div>
+  </div>
+</div>
+</div>
+</div>
+
+<!-- Footer -->
+<footer class="site-footer">
+  <p>Vito Adytama Y (2255201039)</p>
+</footer>
+
+
+    <script src="https://cdn.jsdelivr.net/npm/particles.js"></script>
+<script>
+  particlesJS.load('particles-js', 'particlesjs-config.json', function() {
+    console.log('particles.js loaded successfully!');
+  });
+</script>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
+  </body>
+</html>
